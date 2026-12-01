@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karate-wbk.de/sitemap.xml
