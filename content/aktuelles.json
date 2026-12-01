@@ -7,13 +7,11 @@
     {
       "titel": "Neue Anfängerkurse starten",
       "untertitel": "Einfach vorbeikommen und mitmachen",
-      "datum": "",
-      "teaser": "",
+      "datum": "01.12.2026",
       "text": "<p>Du bist neugierig und willst erleben, was traditionelles Karate bedeutet? Du willst eine Kampfsportart erlernen, die nicht nur deinen Körper, sondern vor allem deinen Geist und dein Selbstbewusstsein schult?</p><p>Komm zu uns und lerne Karate von der Pike auf. Unsere erfahrenen Trainer haben für jede Altersklasse und jedes Fitnesslevel das richtige Rezept und begleiten dich auf deinem individuellen Weg zum Karate-Do.</p><ul><li><strong>Wann?</strong> Montags und mittwochs, 18:00 Uhr</li><li><strong>Wo?</strong> Ohlenbachhalle, In der Ohlenbach, 66540 Neunkirchen/Wiebelskirchen</li><li><strong>Zielgruppe?</strong> Alle Altersstufen, alle Fitnesslevel</li><li><strong>Kontakt?</strong> <a href=\"mailto:info@karate-wbk.de\">info@karate-wbk.de</a></li></ul>",
       "bilder": [
         {
-          "bild": "/img/Team.jpg",
-          "unterschrift": ""
+          "bild": "/img/Team.jpg"
         }
       ]
     },
@@ -21,7 +19,6 @@
       "titel": "Kata Spezial",
       "untertitel": "4 Tage voller spannender Eindrücke",
       "datum": "14.–17.05.2026",
-      "teaser": "",
       "text": "<p>Insgesamt 7 Karateka aus unserem Dojo nahmen dieses Jahr am Kata Spezial in Bad König teil. Vom 14.05.2026 bis zum 17.05.2026 konnten sich unsere Sportler von internationalen Größen des Karate trainieren und inspirieren lassen. Insgesamt gab es sieben Trainingseinheiten, die sich auf die einzelnen Tage verteilt haben. Wir konnten bei großen Namen wie National Coach Thomas Schulze, den DJKB Instructors Julien Cheese und Toribio Osterkamp und dem französischen JKA Instructor Jean-Pierre Fischer und als besonderen Höhepunkt Shian Seizo Izumiya, der aus dem JKA Headquarter in Japan in Bad König zu Gast war, trainieren.</p><p>Das Kata Spezial ist, wie der Name schon sagt, ein intensives und lehrreiches Training mit Fokus auf Kata für die verschiedenen Gurtgrade. Doch nicht nur der sportliche Teil ist hier zu erwähnen, es ist eine hervorragende Gelegenheit, neue Kontakte zu knüpfen, Freunde zu finden und die Trainingskollegen von einer neuen Seite kennenzulernen. Ein echtes Highlight für unser Dojo und wir kommen mit vielen Eindrücken und neuen Erfahrungen zurück nach Hause.</p>",
       "bilder": [
         {
@@ -50,12 +47,10 @@
       "titel": "Saarshuku in Homburg",
       "untertitel": "Sehr lehrreicher Tag mit Petra Hinschberger und Dr. Pascal Senn",
       "datum": "25.04.2026",
-      "teaser": "",
       "text": "<p>Am 25.04.2026 nahmen Daniel und Toni am ersten Saarshuku teil. Ein erstklassiger Lehrgang mit zwei Koryphäen des Shotokan. Petra Hinschberger vermittelte Neuerungen in der Kata Jinte und Dr. Pascal Senn gestaltete ein anstrengendes, aber auch nachhaltiges Kumite-Training. Beides bildet eine weitere wichtige Grundlage für unsere Trainingseinheiten in Wiebelskirchen.</p>",
       "bilder": [
         {
-          "bild": "/img/aktuelles/saarshuku.jpg",
-          "unterschrift": ""
+          "bild": "/img/aktuelles/saarshuku.jpg"
         }
       ]
     },
@@ -63,12 +58,10 @@
       "titel": "Instructor Lehrgang",
       "untertitel": "Spannende Einblicke in die neuen JKA-Kata-Standards",
       "datum": "14./15.03.2026",
-      "teaser": "",
       "text": "<p>Beim diesjährigen Instructor Lehrgang in Michelstadt konnten sich unsere Trainer Daniel, Lukas und Toni die neuen JKA-Kata-Standards direkt von Nationalcoach Thomas Schulze vermitteln lassen. Drei intensive und anstrengende Einheiten, welche die Sentai und Heian Katas zum Mittelpunkt hatten, legten einen weiteren wichtigen Grundstein für das Training im heimischen Dojo.</p>",
       "bilder": [
         {
-          "bild": "/img/aktuelles/instructor-lehrgang.jpg",
-          "unterschrift": ""
+          "bild": "/img/aktuelles/instructor-lehrgang.jpg"
         }
       ]
     }
