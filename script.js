@@ -245,13 +245,13 @@ function markContentReady(){
         var bild = Array.isArray(p.bilder) && p.bilder.length && p.bilder[0] && p.bilder[0].bild ? p.bilder[0] : null;
         teaser.classList.toggle('news-teaser--noimg', !bild);
         teaser.innerHTML =
-          (bild ? '<a class="news-teaser-media" href="aktuelles.html?seite=1" tabindex="-1" aria-hidden="true"><img src="' + esc(url(bild.bild)) + '" alt="" loading="lazy"></a>' : '') +
+          (bild ? '<a class="news-teaser-media" href="#aktuelles" data-news-open="1" tabindex="-1" aria-hidden="true"><img src="' + esc(url(bild.bild)) + '" alt="" loading="lazy"></a>' : '') +
           '<div class="news-teaser-body">' +
             (p.datum ? '<span class="news-date">' + esc(p.datum) + '</span>' : '') +
-            '<h3><a href="aktuelles.html?seite=1">' + esc(p.titel) + '</a></h3>' +
+            '<h3><a href="#aktuelles" data-news-open="1">' + esc(p.titel) + '</a></h3>' +
             (p.untertitel ? '<p class="news-sub">' + esc(p.untertitel) + '</p>' : '') +
             '<p class="news-excerpt">' + esc(auszug(p, 220)) + '</p>' +
-            '<a class="news-more" href="aktuelles.html?seite=1">Weiterlesen <span aria-hidden="true">→</span></a>' +
+            '<a class="news-more" href="#aktuelles" data-news-open="1">Weiterlesen <span aria-hidden="true">→</span></a>' +
           '</div>';
       }
 
@@ -261,7 +261,7 @@ function markContentReady(){
         var wrapEl = others.closest('.news-others-wrap');
         if(wrapEl) wrapEl.hidden = !rest.length;
         others.innerHTML = rest.map(function(q, i){
-          return '<li><a href="aktuelles.html?seite=' + (i + 2) + '">' +
+          return '<li><a href="#aktuelles" data-news-open="' + (i + 2) + '">' +
             (q.datum ? '<span class="news-date">' + esc(q.datum) + '</span>' : '') + esc(q.titel) + '</a></li>';
         }).join('');
       }

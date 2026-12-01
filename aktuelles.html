@@ -1,85 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aktuelles – Hatsuun Jindo – Karate Wiebelskirchen e.V.</title>
-<meta name="description" content="Neuigkeiten, Kurse und Lehrgänge des Karate Dojo Hatsuun Jindo Wiebelskirchen e.V.">
+<html lang="de"><head><meta charset="UTF-8"><title>Aktuelles – Hatsuun Jindo</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://karate-wbk.de/">
 <script>
-  document.documentElement.classList.add('js');
-  try{ if(localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
+  // Alte Adresse: weiter zur Startseite und dort das Aktuelles-Fenster öffnen
+  var m = /[?&]seite=(\d+)/.exec(location.search);
+  try{ sessionStorage.setItem('newsOpen', m ? m[1] : '1'); }catch(e){}
+  location.replace('/');
 </script>
-<link rel="stylesheet" href="style.css?v=8">
-</head>
-<body>
-
-  <header>
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">
-        <img src="img/Logo.png" alt="Karate Dojo Hatsuun Jindo Wiebelskirchen e.V. – Logo" width="38" height="35">
-        <span class="brand-name"><strong>HATSUUN JINDO</strong><span>Karate Wiebelskirchen e.V.</span></span>
-      </a>
-
-      <input type="checkbox" id="menu-toggle">
-
-      <nav class="links">
-        <a href="index.html#werte">Werte</a>
-        <a href="index.html#training">Training</a>
-        <a href="index.html#team">Team</a>
-        <a href="index.html#warum">Vorteile</a>
-        <a href="aktuelles.html" aria-current="page" class="is-current">Aktuelles</a>
-        <a href="index.html#kontakt">Kontakt</a>
-        <a href="index.html#kontakt" class="btn btn-primary nav-link-cta">Probetraining</a>
-      </nav>
-
-      <div class="nav-cta">
-        <a class="btn btn-primary nav-cta-btn" href="index.html#kontakt">Probetraining</a>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Helles/dunkles Design umschalten" aria-pressed="false">
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
-          </svg>
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-          </svg>
-        </button>
-        <label class="burger" for="menu-toggle" aria-label="Menü öffnen">
-          <span></span><span></span><span></span>
-        </label>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="news-page">
-      <div class="wrap">
-        <a class="news-back" href="index.html#aktuelles"><span aria-hidden="true">←</span> Zur Startseite</a>
-
-        <!-- Wird aus content/aktuelles.json gefüllt (aktuelles.js). Ohne JavaScript bleibt dieser Hinweis stehen. -->
-        <article class="news-article" id="news-article">
-          <p class="eyebrow">Aktuelles</p>
-          <h1>Neues aus dem Dojo</h1>
-          <p class="news-empty">Die Beiträge werden geladen …</p>
-        </article>
-
-        <nav class="news-pager" id="news-pager" aria-label="Beiträge" hidden></nav>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-legal-row">
-      <span id="news-copyright">© 2026 Karate Dojo Hatsuun Jindo Wiebelskirchen e.V.</span>
-      <div class="footer-legal-links">
-        <a href="index.html#impressum">Impressum</a>
-        <a href="index.html#datenschutz">Datenschutz</a>
-      </div>
-    </div>
-    <div class="wrap footer-credit">
-      Design &amp; Umsetzung: <a href="mailto:pierre.meithof@web.de">Pierre Meithof - VISIVO</a>
-    </div>
-  </footer>
-
-<script src="aktuelles.js?v=2"></script>
-</body>
-</html>
+<meta http-equiv="refresh" content="0; url=/">
+</head><body><a href="/">Weiter zur Startseite</a></body></html>

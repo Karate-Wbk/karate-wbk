@@ -7,7 +7,7 @@
 
 <script>document.documentElement.classList.add('js');</script>
 
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -326,7 +326,7 @@
 
     <!-- ===================== AKTUELLES (Vorschau) =====================
          Zeigt automatisch den ersten Beitrag aus content/aktuelles.json
-         (= "Seite 1" auf aktuelles.html) und die Titel der nächsten Beiträge. -->
+         (= "Seite 1" im Aktuelles-Fenster) und die Titel der nächsten Beiträge. -->
     <section id="aktuelles" class="alt">
       <div class="wrap">
         <div class="news-head">
@@ -338,14 +338,14 @@
         </div>
 
         <article class="news-teaser reveal" data-news="teaser">
-          <a class="news-teaser-media" href="aktuelles.html?seite=1" tabindex="-1" aria-hidden="true">
+          <a class="news-teaser-media" href="#aktuelles" data-news-open="1" tabindex="-1" aria-hidden="true">
             <img src="img/Team.jpg" alt="" loading="lazy">
           </a>
           <div class="news-teaser-body">
-                        <h3><a href="aktuelles.html?seite=1">Neue Anfängerkurse starten</a></h3>
+                        <h3><a href="#aktuelles" data-news-open="1">Neue Anfängerkurse starten</a></h3>
             <p class="news-sub">Einfach vorbeikommen und mitmachen</p>
             <p class="news-excerpt">Du bist neugierig und willst erleben, was traditionelles Karate bedeutet? Du willst eine Kampfsportart erlernen, die nicht nur deinen Körper, sondern vor allem deinen Geist und dein …</p>
-            <a class="news-more" href="aktuelles.html?seite=1">Weiterlesen <span aria-hidden="true">→</span></a>
+            <a class="news-more" href="#aktuelles" data-news-open="1">Weiterlesen <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -353,12 +353,12 @@
           <div class="news-others-wrap">
             <p class="news-others-label">Außerdem</p>
             <ul class="news-others" data-news="others">
-              <li><a href="aktuelles.html?seite=2"><span class="news-date">14.–17.05.2026</span>Kata Spezial</a></li>
-              <li><a href="aktuelles.html?seite=3"><span class="news-date">25.04.2026</span>Saarshuku in Homburg</a></li>
-              <li><a href="aktuelles.html?seite=4"><span class="news-date">14./15.03.2026</span>Instructor Lehrgang</a></li>
+              <li><a href="#aktuelles" data-news-open="2"><span class="news-date">14.–17.05.2026</span>Kata Spezial</a></li>
+              <li><a href="#aktuelles" data-news-open="3"><span class="news-date">25.04.2026</span>Saarshuku in Homburg</a></li>
+              <li><a href="#aktuelles" data-news-open="4"><span class="news-date">14./15.03.2026</span>Instructor Lehrgang</a></li>
             </ul>
           </div>
-          <a class="btn btn-primary" href="aktuelles.html" data-c="aktuelles.button">Mehr Aktuelles</a>
+          <a class="btn btn-primary" href="#aktuelles" data-news-open="1" data-c="aktuelles.button">Mehr Aktuelles</a>
         </div>
       </div>
     </section>
@@ -555,7 +555,7 @@
     </div>
 
     <div class="wrap footer-credit">
-      Design &amp; Umsetzung: <a href="mailto:pierre.meithof@web.de">Pierre Meithof - VISIVO</a>
+      Design &amp; Umsetzung: <a href="mailto:pierre.meithof@web.de">Pierre Meithof</a>
     </div>
   </footer>
 
@@ -615,5 +615,21 @@
   </dialog>
 
   <!-- WICHTIG: script.js muss NACH dem <dialog> stehen, sonst findet getElementById() das Modal nicht -->
-<script src="script.js?v=9"></script></body>
+  <!-- ===================== AKTUELLES-FENSTER =====================
+       Öffnet sich über der Startseite (aktuelles.js). Die Adresse bleibt karate-wbk.de. -->
+  <dialog class="news-dialog" id="news-dialog" aria-label="Aktuelles">
+    <div class="news-dialog-bar">
+      <div class="wrap news-dialog-bar-inner">
+        <span class="news-dialog-title">Aktuelles</span>
+        <button type="button" class="news-dialog-close" aria-label="Aktuelles schließen">Schließen <span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <div class="wrap news-dialog-body">
+      <article class="news-article" id="news-article"></article>
+      <nav class="news-pager" id="news-pager" aria-label="Beiträge" hidden></nav>
+    </div>
+  </dialog>
+
+<script src="script.js?v=11"></script>
+<script src="aktuelles.js?v=4"></script></body>
 </html>
