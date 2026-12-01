@@ -7,7 +7,7 @@
 
 <script>document.documentElement.classList.add('js');</script>
 
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -35,6 +35,7 @@
     <a class="dot" href="#training" data-section="training" aria-label="Training"></a>
     <a class="dot" href="#team" data-section="team" aria-label="Team"></a>
     <a class="dot" href="#warum" data-section="warum" aria-label="Warum wir"></a>
+    <a class="dot" href="#aktuelles" data-section="aktuelles" aria-label="Aktuelles"></a>
     <a class="dot" href="#kontakt" data-section="kontakt" aria-label="Kontakt"></a>
     <a class="dot" href="#rechtlich" data-section="rechtlich" aria-label="Rechtlich"></a>
   </nav>
@@ -54,6 +55,7 @@
         <a href="#training">Training</a>
         <a href="#team">Team</a>
         <a href="#warum">Vorteile</a>
+        <a href="#aktuelles">Aktuelles</a>
         <a href="#kontakt">Kontakt</a>
         <a href="#kontakt" class="btn btn-primary nav-link-cta">Probetraining</a>
       </nav>
@@ -223,6 +225,11 @@
           <img data-c-src="team.foto" data-c-alt="team.foto_alt" src="img/posing.jpg" alt="Drei Trainer des Dojos in einer Karate-Pose" width="1536" height="1152" loading="lazy">
         </div>
 
+        <!-- Zweites Foto: über Pages CMS änderbar, verschwindet automatisch, wenn das Feld leer ist -->
+        <div class="team-photo team-photo--2 reveal" data-team-foto2>
+          <img data-c-src="team.foto2" data-c-alt="team.foto2_alt" src="img/vier-trainer.jpg" alt="Die vier Trainer des Dojos im Karategi" width="1536" height="1152" loading="lazy">
+        </div>
+
         <div class="team-grid" data-list="team.trainer">
           <div class="team-card reveal">
             <span class="avatar">GR</span>
@@ -313,6 +320,45 @@
               <p>Klassisches Karate statt Trend – Technik, Haltung und Werte im Mittelpunkt.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AKTUELLES (Vorschau) =====================
+         Zeigt automatisch den ersten Beitrag aus content/aktuelles.json
+         (= "Seite 1" auf aktuelles.html) und die Titel der nächsten Beiträge. -->
+    <section id="aktuelles" class="alt">
+      <div class="wrap">
+        <div class="news-head">
+          <div class="section-head reveal">
+            <p class="eyebrow" data-c="aktuelles.eyebrow">Aktuelles</p>
+            <h2 data-c="aktuelles.titel">Neues aus dem Dojo.</h2>
+            <p data-c="aktuelles.text">Kurse, Lehrgänge und alles, was sich bei uns gerade tut.</p>
+          </div>
+        </div>
+
+        <article class="news-teaser reveal" data-news="teaser">
+          <a class="news-teaser-media" href="aktuelles.html?seite=1" tabindex="-1" aria-hidden="true">
+            <img src="img/Team.jpg" alt="" loading="lazy">
+          </a>
+          <div class="news-teaser-body">
+                        <h3><a href="aktuelles.html?seite=1">Neue Anfängerkurse starten</a></h3>
+            <p class="news-sub">Einfach vorbeikommen und mitmachen</p>
+            <p class="news-excerpt">Du bist neugierig und willst erleben, was traditionelles Karate bedeutet? Du willst eine Kampfsportart erlernen, die nicht nur deinen Körper, sondern vor allem deinen Geist und dein …</p>
+            <a class="news-more" href="aktuelles.html?seite=1">Weiterlesen <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <div class="news-foot reveal">
+          <div class="news-others-wrap">
+            <p class="news-others-label">Außerdem</p>
+            <ul class="news-others" data-news="others">
+              <li><a href="aktuelles.html?seite=2"><span class="news-date">14.–17.05.2026</span>Kata Spezial</a></li>
+              <li><a href="aktuelles.html?seite=3"><span class="news-date">25.04.2026</span>Saarshuku in Homburg</a></li>
+              <li><a href="aktuelles.html?seite=4"><span class="news-date">14./15.03.2026</span>Instructor Lehrgang</a></li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="aktuelles.html" data-c="aktuelles.button">Mehr Aktuelles</a>
         </div>
       </div>
     </section>
@@ -484,6 +530,7 @@
         <a href="#training">Training</a>
         <a href="#team">Team</a>
         <a href="#warum">Vorteile</a>
+        <a href="#aktuelles">Aktuelles</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
 
@@ -568,5 +615,5 @@
   </dialog>
 
   <!-- WICHTIG: script.js muss NACH dem <dialog> stehen, sonst findet getElementById() das Modal nicht -->
-<script src="script.js?v=6"></script></body>
+<script src="script.js?v=9"></script></body>
 </html>

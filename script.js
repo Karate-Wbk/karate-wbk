@@ -44,7 +44,7 @@ function markContentReady(){
 }
 
 (function(){
-  var FILES = ['hero','zielgruppen','werte','training','team','vorteile','kontakt','footer','rechtliches'];
+  var FILES = ['hero','zielgruppen','werte','training','team','vorteile','aktuelles','kontakt','footer','rechtliches'];
 
   // Icons der Vorteile-Karten: fest im Code, werden der Reihe nach vergeben
   var ICONS = [
@@ -217,6 +217,56 @@ function markContentReady(){
       });
     });
 
+    /* --- Trainerteam: zweites Foto nur zeigen, wenn eins hinterlegt ist --- */
+    safe(function(){
+      var t = c.team, box = document.querySelector('[data-team-foto2]');
+      if(t && box) box.hidden = !(isText(t.foto2) && t.foto2);
+    });
+
+    /* --- Aktuelles: Vorschau = erster Beitrag ("Seite 1") --- */
+    safe(function(){
+      var a = c.aktuelles;
+      if(!a || !Array.isArray(a.beitraege) || !a.beitraege.length) return;
+      var posts = a.beitraege.filter(function(p){ return p && isText(p.titel) && p.titel; });
+      if(!posts.length) return;
+      var p = posts[0];
+
+      function auszug(post, max){
+        if(isText(post.teaser) && String(post.teaser).trim()) return String(post.teaser).trim();
+        var div = document.createElement('div');
+        div.innerHTML = isText(post.text) ? String(post.text).replace(/<(\/p|\/li|\/h\d|\/div|br)[^>]*>/gi, '$& ') : '';
+        var t = (div.textContent || '').replace(/\s+/g, ' ').trim();
+        if(t.length <= max) return t;
+        return t.slice(0, max).replace(/\s+\S*$/, '') + ' …';
+      }
+
+      var teaser = document.querySelector('[data-news="teaser"]');
+      if(teaser){
+        var bild = Array.isArray(p.bilder) && p.bilder.length && p.bilder[0] && p.bilder[0].bild ? p.bilder[0] : null;
+        teaser.classList.toggle('news-teaser--noimg', !bild);
+        teaser.innerHTML =
+          (bild ? '<a class="news-teaser-media" href="aktuelles.html?seite=1" tabindex="-1" aria-hidden="true"><img src="' + esc(url(bild.bild)) + '" alt="" loading="lazy"></a>' : '') +
+          '<div class="news-teaser-body">' +
+            (p.datum ? '<span class="news-date">' + esc(p.datum) + '</span>' : '') +
+            '<h3><a href="aktuelles.html?seite=1">' + esc(p.titel) + '</a></h3>' +
+            (p.untertitel ? '<p class="news-sub">' + esc(p.untertitel) + '</p>' : '') +
+            '<p class="news-excerpt">' + esc(auszug(p, 220)) + '</p>' +
+            '<a class="news-more" href="aktuelles.html?seite=1">Weiterlesen <span aria-hidden="true">→</span></a>' +
+          '</div>';
+      }
+
+      var others = document.querySelector('[data-news="others"]');
+      if(others){
+        var rest = posts.slice(1, 4);
+        var wrapEl = others.closest('.news-others-wrap');
+        if(wrapEl) wrapEl.hidden = !rest.length;
+        others.innerHTML = rest.map(function(q, i){
+          return '<li><a href="aktuelles.html?seite=' + (i + 2) + '">' +
+            (q.datum ? '<span class="news-date">' + esc(q.datum) + '</span>' : '') + esc(q.titel) + '</a></li>';
+        }).join('');
+      }
+    });
+
     /* --- Fußbereich (Footer) --- */
     safe(function(){
       var f = c.footer;
@@ -351,6 +401,12 @@ onContentReady(function(){
 
     positionBar();
     updateFill();
+    // Die Höhe der Navbar ändert sich noch, sobald Schriften und Logo fertig
+    // geladen sind – dann den Balken neu ausrichten (sonst liegt er mitten
+    // in der Navbar).
+    if(window.ResizeObserver){ new ResizeObserver(positionBar).observe(header); }
+    window.addEventListener('load', positionBar);
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(positionBar); }
     window.addEventListener('scroll', updateFill, {passive:true});
     window.addEventListener('resize', function(){
       positionBar();

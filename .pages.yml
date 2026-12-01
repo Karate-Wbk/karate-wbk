@@ -133,6 +133,12 @@ content:
         description: Querformat. Oben und unten wird das Foto weich ausgeblendet, Köpfe also nicht ganz an den Rand.
         options: { media: bilder }
       - { name: foto_alt, label: Bildbeschreibung, type: string }
+      - name: foto2
+        label: Zweites Foto (unter dem ersten)
+        type: image
+        description: Darf leer bleiben, dann wird nur ein Foto gezeigt. Querformat, wird wie das erste Foto oben und unten weich ausgeblendet.
+        options: { media: bilder }
+      - { name: foto2_alt, label: Bildbeschreibung zweites Foto, type: string }
       - name: trainer
         label: Trainer
         type: object
@@ -167,6 +173,42 @@ content:
         fields:
           - { name: titel, label: Überschrift, type: string, required: true }
           - { name: text, label: Text, type: text }
+
+  - name: aktuelles
+    label: Aktuelles
+    type: file
+    path: content/aktuelles.json
+    format: json
+    fields:
+      - { name: eyebrow, label: Kleine Zeile über der Überschrift, type: string }
+      - { name: titel, label: Überschrift auf der Startseite, type: string, required: true }
+      - { name: text, label: Einleitungstext auf der Startseite, type: text }
+      - { name: button, label: Button-Text, type: string, description: "z. B. Mehr Aktuelles" }
+      - name: beitraege
+        label: Beiträge
+        type: object
+        description: Der OBERSTE Beitrag ist „Seite 1“ und erscheint automatisch als Vorschau auf der Startseite. Neue Beiträge also nach oben ziehen.
+        list: { min: 1, collapsible: { collapsed: true, summary: "{datum} – {titel}" } }
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: untertitel, label: Untertitel, type: string, description: Darf leer bleiben. }
+          - { name: datum, label: Datum, type: string, description: "Freier Text, z. B. 25.04.2026 oder 14.–17.05.2026" }
+          - name: teaser
+            label: Vorschautext (optional)
+            type: text
+            description: Kurzer Text für die Vorschau auf der Startseite. Leer lassen = die ersten Sätze aus dem Beitrag werden automatisch genommen.
+          - name: text
+            label: Beitrag
+            type: rich-text
+            options: { media: bilder }
+          - name: bilder
+            label: Fotos
+            type: object
+            description: Das erste Foto erscheint auch in der Vorschau auf der Startseite.
+            list: { min: 0, max: 12, collapsible: { collapsed: true, summary: "{unterschrift}" } }
+            fields:
+              - { name: bild, label: Foto, type: image, options: { media: bilder } }
+              - { name: unterschrift, label: Bildunterschrift, type: string }
 
   - name: kontakt
     label: Kontakt & Flyer
