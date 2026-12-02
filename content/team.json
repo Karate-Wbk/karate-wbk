@@ -8,6 +8,11 @@
   "foto2_alt": "Die vier Trainer des Dojos im Karategi",
   "trainer": [
     {
+      "name": "Antonio Gelardi",
+      "dan": 1,
+      "text": "seit 2014 aktiv im Karate."
+    },
+    {
       "name": "Gisbert Raber",
       "dan": 6,
       "rolle": "Dojoleiter",
@@ -22,11 +27,6 @@
       "name": "Lukas Raber",
       "dan": 1,
       "text": "seit 2003 aktiv im Karate, Prüferlizenz."
-    },
-    {
-      "name": "Antonio Gelardi",
-      "dan": 1,
-      "text": "seit 2014 aktiv im Karate."
     }
   ]
 }
