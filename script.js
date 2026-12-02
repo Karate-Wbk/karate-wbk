@@ -498,9 +498,14 @@ onContentReady(function(){
     var els = document.querySelectorAll('.count-up');
     if(!els.length) return;
 
+    // Zielwert einmal merken – sonst würde beim schnellen Hin- und Herscrollen
+    // ein Zwischenstand (z. B. 1340) als neues Ziel gelesen.
+    els.forEach(function(el){ el.dataset.ziel = el.textContent.trim(); });
+
     function animateCount(el){
-      var target = parseInt(el.textContent.replace(/\D/g,''), 10);
+      var target = parseInt(String(el.dataset.ziel).replace(/\D/g,''), 10);
       if(isNaN(target)) return;
+      if(el._raf) cancelAnimationFrame(el._raf);
       if(reduceMotion){ el.textContent = target; return; }
 
       var duration = 1800, start = null;
@@ -510,10 +515,10 @@ onContentReady(function(){
         var progress = Math.min((ts - start) / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = Math.round(eased * target);
-        if(progress < 1) requestAnimationFrame(step);
-        else el.textContent = target;
+        if(progress < 1) el._raf = requestAnimationFrame(step);
+        else { el.textContent = target; el._raf = null; }
       }
-      requestAnimationFrame(step);
+      el._raf = requestAnimationFrame(step);
     }
 
     var counterObserver = new IntersectionObserver(function(entries){
@@ -541,8 +546,12 @@ onContentReady(function(){
     if(!els.length) return;
     var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+    // Zielwort einmal merken (sonst wird ein halb gewürfeltes Wort zum neuen Ziel)
+    els.forEach(function(el){ el.dataset.ziel = el.textContent.trim(); });
+
     function scramble(el){
-      var target = el.textContent;
+      var target = el.dataset.ziel;
+      if(el._raf) cancelAnimationFrame(el._raf);
       if(reduceMotion){ el.textContent = target; return; }
 
       var rattleFrames = 40;    // gemeinsames Rattern am Anfang (alle Buchstaben)
@@ -566,9 +575,10 @@ onContentReady(function(){
         el.textContent = out;
         frame++;
         if(frame < totalFrames){
-          requestAnimationFrame(step);
+          el._raf = requestAnimationFrame(step);
         } else {
           el.textContent = target;
+          el._raf = null;
         }
       }
       step();
