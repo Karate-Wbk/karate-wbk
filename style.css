@@ -568,6 +568,7 @@ blockquote{
 .flyer-info h3{font-family:'Work Sans',sans-serif; font-weight:800; font-size:1.3rem; margin:4px 0 10px;}
 .flyer-info p{margin-bottom:16px;}
 .flyer-info .btn{margin-top:4px;}
+.flyer + .flyer{margin-top:20px;}
 
 @media (max-width:640px){
   .flyer{grid-template-columns:1fr; text-align:center; padding:24px;}
@@ -860,3 +861,4 @@ html.news-open{overflow:hidden;}
 .news-dialog .news-article{margin-inline:auto;}
 .news-dialog .news-pager{max-width:760px; margin-inline:auto;}
 .news-dialog-bar-inner, .news-dialog-body{max-width:808px;}
+.flyer[hidden]{display:none;}

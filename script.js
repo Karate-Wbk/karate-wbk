@@ -119,6 +119,13 @@ function markContentReady(){
       });
     });
 
+    /* --- Anmeldeformular: ausblenden, wenn im CMS kein PDF hinterlegt ist --- */
+    safe(function(){
+      var box = document.querySelector('[data-anmeldung]');
+      var a = c.kontakt && c.kontakt.anmeldung;
+      if(box && a && isText(a.pdf) && !a.pdf.trim()) box.hidden = true;
+    });
+
     /* --- Hero: Überschrift mit rot hervorgehobenem Wort + Statistiken --- */
     safe(function(){
       var h = c.hero, h1 = document.querySelector('[data-hero-titel]');
